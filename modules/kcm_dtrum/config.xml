@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+    <name>kcm_dtrum</name>
+    <displayName><![CDATA[Dynatrace cart link]]></displayName>
+    <version><![CDATA[1.1.0]]></version>
+    <description><![CDATA[Links a shopping cart to its Dynatrace RUM session, shown on the cart back office page.]]></description>
+    <author><![CDATA[StefanPostma]]></author>
+    <tab><![CDATA[administration]]></tab>
+    <is_configurable>1</is_configurable>
+    <need_instance>0</need_instance>
+</module>

@@ -15,6 +15,8 @@ or copied into the `modules/` folder of the shop and installed from the Module m
 | [`kcm_pickuponly`](modules/kcm_pickuponly) | Replaces the misleading "Shipping: Free" in the cart and checkout summary by the pickup carrier's name when every delivery option of the cart is a pickup carrier (collect-only products). |
 | [`kcm_producttext`](modules/kcm_producttext) | One back-office page that lists all product descriptions by length, generates AI drafts in batches through `kcm_aidescribe`, and lets you review, edit, save and restore them product by product. Requires `kcm_aidescribe`. |
 | [`kcm_gfeed`](modules/kcm_gfeed) | Product feed for Google Merchant Center (RSS with the `g:` attributes) with a `shipping_label` that separates shippable from collect-only products, sale prices, a local inventory feed for free local listings, and the Google Customer Reviews survey opt-in on the order confirmation page. |
+| [`kcm_dynatrace`](modules/kcm_dynatrace) | Injects a Dynatrace RUM (Real User Monitoring) JavaScript tag as early as possible in `<head>` (hook `displayAfterTitleTag`, earlier than the usual `displayHeader`), so page-load timing stays accurate and the tag survives a theme update. Paste the script tag Dynatrace gives you into the settings. |
+| [`kcm_dtrum`](modules/kcm_dtrum) | Links a shopping cart to its Dynatrace RUM session and shows a "View in Dynatrace" link on the cart back-office page - handy for diagnosing abandoned carts. Needs a Dynatrace RUM agent already active (see `kcm_dynatrace`) with cookie persistence enabled. |
 
 The `kcm_` prefix is just the author's module prefix. The back-office texts of the modules are in Dutch.
 
@@ -32,6 +34,8 @@ cd modules && zip -r ../kcm_postcode.zip kcm_postcode -x '*.DS_Store'
   configuration table of your own shop. With the Google Customer Reviews opt-in switched on, the order reference,
   e-mail address, delivery country and estimated delivery date of an order are passed to Google on the order
   confirmation page; mention this in your privacy statement.
+* `kcm_dtrum`'s lookup endpoint is not gated behind an admin token - see the module's own README for why that
+  was a deliberate choice (it exposes no customer data, only an opaque session id).
 * Report problems through the issue tracker of this repository.
 
 ## License

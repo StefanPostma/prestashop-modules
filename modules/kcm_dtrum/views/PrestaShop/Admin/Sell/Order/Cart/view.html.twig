@@ -1,0 +1,44 @@
+{# Module override (not a core file): adds a "View in Dynatrace" link below the existing customer-information
+   card. The Cart view page has no hook, so this is the documented module-level Twig override
+   (devdocs.prestashop-project.org/9/modules/concepts/templating/admin-views/). Only this one block is
+   overridden; every other block (KPIs, cart info, cart summary) keeps coming straight from core.
+   Deliberately no custom Twig function/service here: only plain property access (cartView.cartId) plus a
+   small inline script that fetches the link from this module's own front controller. Registering our own
+   Twig extension for this was tried and reverted - in PS9 it can break the whole admin container if the
+   module class isn't loaded yet when the container compiles.
+   Tried app.request.basePath to support a subdirectory install too, also reverted: on this exact page that
+   resolves to the ADMIN FOLDER's own name (e.g. "/shopadmin"), not the shop's install subdirectory - those
+   are different things, and prefixing the front-office fetch URL with it pointed at the wrong path on every
+   normal install. Assumes PrestaShop is installed at the web root; a subdirectory install needs this path
+   adjusted by hand. #}
+{% extends '@!PrestaShop/Admin/Sell/Order/Cart/view.html.twig' %}
+
+{% block cart_customer_information %}
+    {{ parent() }}
+    <div class="card mt-2" id="kcm-dtrum-card" data-cart-id="{{ cartView.cartId }}" style="display:none">
+        <div class="card-header">
+            <h3 class="card-header-title">Dynatrace</h3>
+        </div>
+        <div class="card-body">
+            <a href="#" id="kcm-dtrum-link" target="_blank" rel="noopener" class="btn btn-outline-secondary">
+                <i class="material-icons">open_in_new</i> Bekijk sessie in Dynatrace
+            </a>
+        </div>
+    </div>
+    <script>
+    (function () {
+        var card = document.getElementById('kcm-dtrum-card');
+        if (!card) { return; }
+        var idCart = card.getAttribute('data-cart-id');
+        fetch('/module/kcm_dtrum/dtlink?id_cart=' + encodeURIComponent(idCart), {credentials: 'omit'})
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+                if (data && data.url) {
+                    document.getElementById('kcm-dtrum-link').setAttribute('href', data.url);
+                    card.style.display = '';
+                }
+            })
+            .catch(function () {});
+    })();
+    </script>
+{% endblock %}
