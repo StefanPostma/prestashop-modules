@@ -18,7 +18,7 @@ the "Customer information" block is empty (guest / not-yet-logged-in visitor).
 ## Setup
 
 Install the module, then open its settings (Modules) and fill in your Dynatrace environment URL, e.g.
-`https://abc12345.apps.dynatrace.com` - the same one you use to log in. Nothing else to configure.
+`https://example.apps.dynatrace.com` - the same one you use to log in. Nothing else to configure.
 
 ## How it works
 

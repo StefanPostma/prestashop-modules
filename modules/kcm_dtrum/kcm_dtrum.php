@@ -144,7 +144,7 @@ class Kcm_Dtrum extends Module
         if (Tools::isSubmit('submitKcmDtrum')) {
             $env = rtrim(trim((string) Tools::getValue(self::ENV_URL)), '/');
             if ($env !== '' && !preg_match('#^https://[a-z0-9.-]+$#i', $env)) {
-                $out .= $this->displayError($this->trans('Environment URL must look like https://abc12345.apps.dynatrace.com (no path, no trailing slash).', [], 'Modules.Kcmdtrum.Admin'));
+                $out .= $this->displayError($this->trans('Environment URL must look like https://example.apps.dynatrace.com (no path, no trailing slash).', [], 'Modules.Kcmdtrum.Admin'));
             } else {
                 Configuration::updateValue(self::ENV_URL, $env);
                 $out .= $this->displayConfirmation($this->trans('Settings updated', [], 'Admin.Notifications.Success'));
@@ -161,7 +161,7 @@ class Kcm_Dtrum extends Module
                 'legend' => ['title' => $this->displayName, 'icon' => 'icon-cogs'],
                 'input' => [
                     ['type' => 'text', 'label' => $this->trans('Dynatrace environment URL', [], 'Modules.Kcmdtrum.Admin'), 'name' => self::ENV_URL, 'class' => 'fixed-width-xxl',
-                        'desc' => $this->trans('The base URL of your Dynatrace environment, e.g. https://abc12345.apps.dynatrace.com (the same one you use to log in). Needs a Dynatrace RUM agent already active on this shop, with cookie persistence enabled in its app configuration.', [], 'Modules.Kcmdtrum.Admin')],
+                        'desc' => $this->trans('The base URL of your Dynatrace environment, e.g. https://example.apps.dynatrace.com (the same one you use to log in). Needs a Dynatrace RUM agent already active on this shop, with cookie persistence enabled in its app configuration.', [], 'Modules.Kcmdtrum.Admin')],
                 ],
                 'submit' => ['title' => $this->trans('Save', [], 'Admin.Actions')],
             ],
