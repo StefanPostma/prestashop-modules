@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+    <name>kcm_contentsignals</name>
+    <displayName><![CDATA[Content Signals (robots.txt)]]></displayName>
+    <version><![CDATA[1.0.0]]></version>
+    <description><![CDATA[Adds a Content-Signal line (contentsignals.org) to robots.txt declaring whether AI systems may train on, search-index, or use your content to answer a live query.]]></description>
+    <author><![CDATA[StefanPostma]]></author>
+    <tab><![CDATA[administration]]></tab>
+    <is_configurable>1</is_configurable>
+    <need_instance>0</need_instance>
+</module>
