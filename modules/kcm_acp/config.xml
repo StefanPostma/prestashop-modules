@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+    <name>kcm_acp</name>
+    <displayName><![CDATA[Agentic Commerce discovery]]></displayName>
+    <version><![CDATA[1.0.0]]></version>
+    <description><![CDATA[Publishes a .well-known/acp.json discovery document and a read-only product search endpoint for AI shopping agents. Does not implement checkout - only advertises what is actually supported.]]></description>
+    <author><![CDATA[StefanPostma]]></author>
+    <tab><![CDATA[market_place]]></tab>
+    <is_configurable>0</is_configurable>
+    <need_instance>0</need_instance>
+</module>
