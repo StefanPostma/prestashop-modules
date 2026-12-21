@@ -17,6 +17,7 @@ or copied into the `modules/` folder of the shop and installed from the Module m
 | [`kcm_gfeed`](modules/kcm_gfeed) | Product feed for Google Merchant Center (RSS with the `g:` attributes) with a `shipping_label` that separates shippable from collect-only products, sale prices, a local inventory feed for free local listings, and the Google Customer Reviews survey opt-in on the order confirmation page. |
 | [`kcm_dynatrace`](modules/kcm_dynatrace) | Injects a Dynatrace RUM (Real User Monitoring) JavaScript tag as early as possible in `<head>` (hook `displayAfterTitleTag`, earlier than the usual `displayHeader`), so page-load timing stays accurate and the tag survives a theme update. Paste the script tag Dynatrace gives you into the settings. |
 | [`kcm_dtrum`](modules/kcm_dtrum) | Links a shopping cart to its Dynatrace RUM session and shows a "View in Dynatrace" link on the cart back-office page - handy for diagnosing abandoned carts. Needs a Dynatrace RUM agent already active (see `kcm_dynatrace`) with cookie persistence enabled. |
+| [`kcm_acp`](modules/kcm_acp) | Publishes a `.well-known/acp.json` discovery document plus a real, read-only product search endpoint, so "agent readiness" scanners find something genuine rather than an empty 404. Not the official Agentic Commerce Protocol - see the module's own README before relying on it. |
 
 The `kcm_` prefix is just the author's module prefix. The back-office texts of the modules are in Dutch.
 
@@ -36,6 +37,9 @@ cd modules && zip -r ../kcm_postcode.zip kcm_postcode -x '*.DS_Store'
   confirmation page; mention this in your privacy statement.
 * `kcm_dtrum`'s lookup endpoint is not gated behind an admin token - see the module's own README for why that
   was a deliberate choice (it exposes no customer data, only an opaque session id).
+* `kcm_acp`'s product search endpoint is unauthenticated and only returns what a visitor can already see in
+  the shop's own search results; it deliberately never advertises a checkout capability it does not have -
+  see the module's own README for why its discovery document is not the official ACP.
 * Report problems through the issue tracker of this repository.
 
 ## License
