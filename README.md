@@ -18,6 +18,7 @@ or copied into the `modules/` folder of the shop and installed from the Module m
 | [`kcm_dynatrace`](modules/kcm_dynatrace) | Injects a Dynatrace RUM (Real User Monitoring) JavaScript tag as early as possible in `<head>` (hook `displayAfterTitleTag`, earlier than the usual `displayHeader`), so page-load timing stays accurate and the tag survives a theme update. Paste the script tag Dynatrace gives you into the settings. |
 | [`kcm_dtrum`](modules/kcm_dtrum) | Links a shopping cart to its Dynatrace RUM session and shows a "View in Dynatrace" link on the cart back-office page - handy for diagnosing abandoned carts. Needs a Dynatrace RUM agent already active (see `kcm_dynatrace`) with cookie persistence enabled. |
 | [`kcm_acp`](modules/kcm_acp) | Publishes a `.well-known/acp.json` discovery document plus a real, read-only product search endpoint, so "agent readiness" scanners find something genuine rather than an empty 404. Not the official Agentic Commerce Protocol - see the module's own README before relying on it. |
+| [`kcm_contentsignals`](modules/kcm_contentsignals) | Adds a `Content-Signal` line to `robots.txt` ([contentsignals.org](https://contentsignals.org/)) declaring your preferences for AI training, search indexing and AI-assisted answers; survives every robots.txt regeneration via PrestaShop's own hook instead of editing the generated file. |
 
 The `kcm_` prefix is just the author's module prefix. The back-office texts of the modules are in Dutch.
 
@@ -40,6 +41,8 @@ cd modules && zip -r ../kcm_postcode.zip kcm_postcode -x '*.DS_Store'
 * `kcm_acp`'s product search endpoint is unauthenticated and only returns what a visitor can already see in
   the shop's own search results; it deliberately never advertises a checkout capability it does not have -
   see the module's own README for why its discovery document is not the official ACP.
+* `kcm_contentsignals` only stores three Yes/No preferences; it declares intent in `robots.txt`, which is
+  not an access control and is not honoured by every crawler.
 * Report problems through the issue tracker of this repository.
 
 ## License
