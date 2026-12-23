@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+    <name>kcm_markdown</name>
+    <displayName><![CDATA[Markdown for Agents]]></displayName>
+    <version><![CDATA[1.0.0]]></version>
+    <description><![CDATA[Serves a clean Markdown rendering of content pages to clients that request Accept: text/markdown, instead of making AI agents scrape the full theme HTML.]]></description>
+    <author><![CDATA[StefanPostma]]></author>
+    <tab><![CDATA[front_office_features]]></tab>
+    <is_configurable>1</is_configurable>
+    <need_instance>0</need_instance>
+</module>
